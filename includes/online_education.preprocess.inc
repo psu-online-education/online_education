@@ -121,6 +121,12 @@ function online_education_preprocess_html(array &$variables): void {
  *   The variables to preprocess.
  */
 function _online_education_preprocess_required_indicator(array &$variables): void {
+
+  // If no title is configured, break early.
+  if (empty($variables['title'])) {
+    return;
+  }
+
   // If we're dealing with a build array for the title...
   if (is_array($variables['title'])) {
     if (isset($variables['title']['title'], $variables['title']['help'])) {
