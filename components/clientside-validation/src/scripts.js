@@ -104,7 +104,7 @@
     $.each(['form-text','form-textarea','form-tel'], function(key, class_name) {
       $.validator.addClassRules(class_name, {
         normalizer: function(value) {
-          return $.trim(value);
+          return (value || "").toString().trim();
         }
       });
     });
